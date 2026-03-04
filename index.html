@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orientación Vocacional y Profesional - UCLV</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Fontsource Roboto -->
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/roboto@4.5.8/index.css" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        .uclv-blue { color: #1e3a8a; }
+        .uclv-gold { color: #d97706; }
+        .bg-uclv-blue { background-color: #1e3a8a; }
+        .bg-uclv-gold { background-color: #d97706; }
+        
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            box-shadow: 0 4px 15px rgba(30, 58, 138, 0.4);
+        }
+        
+        .career-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .modal {
+            transition: opacity 0.3s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .category-badge {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .search-input {
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.2);
+        }
+        
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-content.active {
+            max-height: 1000px;
+        }
+        
+        /* Icon styling */
+        .bi {
+            vertical-align: middle;
+        }
+        
+        .icon-large {
+            font-size: 2.5rem;
+        }
+        
+        .icon-medium {
+            font-size: 1.75rem;
+        }
+        
+        .icon-small {
+            font-size: 1.25rem;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 640px) {
+            .career-card {
+                padding: 1rem;
+            }
+            
+            .nav-item {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.875rem;
+            }
+            
+            .category-btn {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.875rem;
+            }
+        }
+        
+        /* Touch-friendly buttons */
+        button, .career-card {
+            min-height: 44px;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Line clamp for text truncation */
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        /* Custom scrollbar for category tabs */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Gradient backgrounds */
+        .gradient-blue {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+        }
+        
+        /* Card hover effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Icon animations */
+        .icon-pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-uclv-blue text-white shadow-lg sticky top-0 z-50">
+        <div class="container-fluid px-3 sm:px-4 py-2 sm:py-3">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2 sm:gap-3">
+                    <a href="index.html"><img src="Logo_uclv.png" alt="UCLV Logo" class="rounded-circle bg-white p-1 shadow-md" style="height: 40px; width: 40px;"></a>
+                    <div>
+                        <h1 class="h5 mb-0 fw-bold">UCLV</h1>
+                        <p class="text-blue-200 mb-0 d-none d-sm-block" style="font-size: 0.75rem;">Universidad Central "Marta Abreu" de Las Villas</p>
+                        <p class="text-blue-200 mb-0 d-sm-none" style="font-size: 0.75rem;">Universidad Central de Las Villas</p>
+                    </div>
+                </div>
+                <nav class="d-none lg-flex gap-1 xl-gap-2">
+                    <button onclick="showSection('inicio')" class="nav-item px-3 sm:px-4 py-2 rounded-lg hover:bg-blue-800 transition d-inline-flex align-items-center gap-2 active text-white border-0 bg-transparent" id="nav-inicio">
+                        <i class="bi bi-house-door-fill"></i>
+                        <span class="d-none d-xl-inline">Inicio</span>
+                    </button>
+                    <button onclick="showSection('carreras')" class="nav-item px-3 sm:px-4 py-2 rounded-lg hover:bg-blue-800 transition d-inline-flex align-items-center gap-2 text-white border-0 bg-transparent" id="nav-carreras">
+                        <i class="bi bi-book-fill"></i>
+                        <span class="d-none d-xl-inline">Carreras</span>
+                    </button>
+                    <button onclick="showSection('universidades')" class="nav-item px-3 sm:px-4 py-2 rounded-lg hover:bg-blue-800 transition d-inline-flex align-items-center gap-2 text-white border-0 bg-transparent" id="nav-universidades">
+                        <i class="bi bi-building"></i>
+                        <span class="d-none d-xl-inline">UCLV</span>
+                    </button>
+                    <button onclick="showSection('guia')" class="nav-item px-3 sm:px-4 py-2 rounded-lg hover:bg-blue-800 transition d-inline-flex align-items-center gap-2 text-white border-0 bg-transparent" id="nav-guia">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                        <span class="d-none d-xl-inline">Guía</span>
+                    </button>
+                    <button onclick="showSection('contacto')" class="nav-item px-3 sm:px-4 py-2 rounded-lg hover:bg-blue-800 transition d-inline-flex align-items-center gap-2 text-white border-0 bg-transparent" id="nav-contacto">
+                        <i class="bi bi-telephone-fill"></i>
+                        <span class="d-none d-xl-inline">Contacto</span>
+                    </button>
+                </nav>
+                <button class="lg-none text-white p-2 border-0 bg-transparent" onclick="toggleMobileMenu()" aria-label="Menú">
+                    <i class="bi bi-list fs-4"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="d-none bg-blue-900 px-4 py-2">
+            <button onclick="showSection('inicio'); toggleMobileMenu()" class="d-block w-100 text-start px-4 py-3 hover:bg-blue-800 rounded text-white border-0 bg-transparent">
+                <i class="bi bi-house-door-fill me-2"></i>Inicio
+            </button>
+            <button onclick="showSection('carreras'); toggleMobileMenu()" class="d-block w-100 text-start px-4 py-3 hover:bg-blue-800 rounded text-white border-0 bg-transparent">
+                <i class="bi bi-book-fill me-2"></i>Carreras
+            </button>
+            <button onclick="showSection('universidades'); toggleMobileMenu()" class="d-block w-100 text-start px-4 py-3 hover:bg-blue-800 rounded text-white border-0 bg-transparent">
+                <i class="bi bi-building me-2"></i>UCLV
+            </button>
+            <button onclick="showSection('guia'); toggleMobileMenu()" class="d-block w-100 text-start px-4 py-3 hover:bg-blue-800 rounded text-white border-0 bg-transparent">
+                <i class="bi bi-journal-bookmark-fill me-2"></i>Guía
+            </button>
+            <button onclick="showSection('contacto'); toggleMobileMenu()" class="d-block w-100 text-start px-4 py-3 hover:bg-blue-800 rounded text-white border-0 bg-transparent">
+                <i class="bi bi-telephone-fill me-2"></i>Contacto
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container-fluid px-3 sm:px-4 py-4 sm:py-6">
+        <!-- Inicio Section -->
+        <section id="inicio" class="fade-in">
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl overflow-hidden mb-4 sm:mb-6">
+                <img src="rectorado.png" alt="Campus UCLV" class="w-100" style="height: 492px; object-fit: cover;">
+                <div class="p-4 sm:p-6">
+                    <h2 class="h4 sm:h3 md:h2 fw-bold uclv-blue mb-3 sm:mb-4">Bienvenido a la Orientación Vocacional y Profesional UCLV</h2>
+                    <p class="text-gray-700 mb-4 sm:mb-6" style="font-size: 0.875rem;">
+                        La Universidad Central "Marta Abreu" de Las Villas es la universidad más multidisciplinaria del país, 
+                        formando profesionales en ciencias técnicas, agropecuarias, pedagógicas, económicas, sociales, 
+                        humanísticas, exactas y de la cultura física.
+                    </p>
+                    <div class="row row-cols-1 row-cols-sm-3 g-3 sm:g-4 mb-4 sm:mb-6">
+                        <div class="col">
+                            <div class="bg-blue-50 p-3 sm:p-4 rounded-lg text-center h-100">
+                                <i class="bi bi-mortarboard-fill icon-large uclv-blue mb-2 d-block"></i>
+                                <h3 class="fw-bold uclv-blue mb-1" style="font-size: 0.875rem;">55 Carreras</h3>
+                                <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">De pregrado disponibles</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-3 sm:p-4 rounded-lg text-center h-100">
+                                <i class="bi bi-star-fill icon-large uclv-blue mb-2 d-block"></i>
+                                <h3 class="fw-bold uclv-blue mb-1" style="font-size: 0.875rem;">75.60% Excelencia</h3>
+                                <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">Programas acreditados</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-3 sm:p-4 rounded-lg text-center h-100">
+                                <i class="bi bi-people-fill icon-large uclv-blue mb-2 d-block"></i>
+                                <h3 class="fw-bold uclv-blue mb-1" style="font-size: 0.875rem;">9500 Estudiantes</h3>
+                                <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">Matrícula actual</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 sm:gap-3">
+                        <button onclick="showSection('carreras')" class="bg-uclv-blue text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-blue-800 transition border-0 flex-grow-1 sm:flex-grow-0">
+                            <i class="bi bi-book me-2"></i>Ver Carreras
+                        </button>
+                        <button onclick="showSection('guia')" class="bg-uclv-gold text-white px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-yellow-600 transition border-0 flex-grow-1 sm:flex-grow-0">
+                            <i class="bi bi-journal-bookmark me-2"></i>Guía de Ingreso
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Access -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 sm:g-4">
+                <div class="col">
+                    <div onclick="showSection('carreras')" class="bg-white p-4 sm:p-6 rounded-xl shadow-lg career-card h-100">
+                        <i class="bi bi-book-fill icon-medium uclv-blue mb-2 sm:mb-3 d-block"></i>
+                        <h3 class="fw-bold uclv-blue mb-2" style="font-size: 0.875rem;">Carreras UCLV</h3>
+                        <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">Explora las 55 carreras organizadas por categorías</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div onclick="showSection('universidades')" class="bg-white p-4 sm:p-6 rounded-xl shadow-lg career-card h-100">
+                        <i class="bi bi-building icon-medium uclv-blue mb-2 sm:mb-3 d-block"></i>
+                        <h3 class="fw-bold uclv-blue mb-2" style="font-size: 0.875rem;">Sobre UCLV</h3>
+                        <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">Conoce nuestra misión, visión y facultades</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div onclick="showSection('guia')" class="bg-white p-4 sm:p-6 rounded-xl shadow-lg career-card h-100">
+                        <i class="bi bi-journal-bookmark-fill icon-medium uclv-blue mb-2 sm:mb-3 d-block"></i>
+                        <h3 class="fw-bold uclv-blue mb-2" style="font-size: 0.875rem;">Proceso de Ingreso</h3>
+                        <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">Información completa sobre cómo ingresar</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div onclick="showSection('contacto')" class="bg-white p-4 sm:p-6 rounded-xl shadow-lg career-card h-100">
+                        <i class="bi bi-telephone-fill icon-medium uclv-blue mb-2 sm:mb-3 d-block"></i>
+                        <h3 class="fw-bold uclv-blue mb-2" style="font-size: 0.875rem;">Contacto</h3>
+                        <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">Gabinete de Orientación Vocacional</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carreras Section -->
+        <section id="carreras" class="d-none fade-in">
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-6 mb-4 sm:mb-6">
+                <h2 class="h4 sm:h3 md:h2 fw-bold uclv-blue mb-4">
+                    <i class="bi bi-book-fill me-2"></i>Carreras Universitarias
+                </h2>
+                
+                <!-- Search -->
+                <div class="mb-4 sm:mb-6">
+                    <div class="position-relative mb-3">
+                        <input type="text" id="searchInput" onkeyup="searchCareers()" placeholder="Buscar carrera..." 
+                            class="search-input w-100 px-4 py-2 sm:py-3 border-2 border-blue-200 rounded-lg focus:outline-none focus:border-uclv-blue" style="font-size: 0.875rem;">
+                        <i class="bi bi-search position-absolute top-50 translate-middle-y end-0 me-3 text-muted"></i>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button onclick="filterCareers('uclv')" class="px-3 sm:px-4 py-2 bg-uclv-blue text-white rounded-lg hover:bg-blue-800 transition border-0" style="font-size: 0.75rem;">UCLV</button>
+                        <button onclick="filterCareers('otras')" class="px-3 sm:px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition border-0" style="font-size: 0.75rem;"><b><font color="black">Otras</font></b></button>
+                        <button onclick="filterCareers('todas')" class="px-3 sm:px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition border-0" style="font-size: 0.75rem;"><b><font color="black">Todas</font></b></button>
+                    </div>
+                </div>
+
+                <!-- Categories Tabs - Scrollable on mobile -->
+                <div class="d-flex overflow-auto pb-2 mb-4 sm:mb-6 gap-2 scrollbar-hide" id="categoryTabs" style="white-space: nowrap;">
+                    <button onclick="filterByCategory('todas')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-uclv-blue text-white rounded-lg hover:bg-blue-800 transition border-0 active" style="font-size: 0.75rem;">Todas</button>
+                    <button onclick="filterByCategory('agropecuarias')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-flower1 me-1"></i>Agropecuarias</button>
+                    <button onclick="filterByCategory('economicas')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-currency-dollar me-1"></i>Económicas</button>
+                    <button onclick="filterByCategory('sociales')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-people me-1"></i>Sociales</button>
+                    <button onclick="filterByCategory('construcciones')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-building me-1"></i>Construcciones</button>
+                    <button onclick="filterByCategory('deporte')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-basketball me-1"></i>Cultura Física</button>
+                    <button onclick="filterByCategory('pedagogicas')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-book me-1"></i>Pedagógicas</button>
+                    <button onclick="filterByCategory('humanidades')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-pen me-1"></i>Humanidades</button>
+                    <button onclick="filterByCategory('electrica')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-lightning me-1"></i>Eléctrica</button>
+                    <button onclick="filterByCategory('mecanica')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-gear me-1"></i>Mecánica e Industrial</button>
+                    <button onclick="filterByCategory('quimica')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-flask me-1"></i>Química-Farmacia</button>
+                    <button onclick="filterByCategory('matematica')" class="category-btn flex-shrink-0 px-3 sm:px-4 py-2 bg-blue-100 text-uclv-blue rounded-lg hover:bg-blue-200 transition border-0" style="font-size: 0.75rem;"><i class="bi bi-calculator me-1"></i>Matemática y Computación</button>
+                </div>
+
+                <!-- Careers Grid -->
+                <div id="careersGrid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 sm:g-4">
+                    <!-- Careers will be loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Universidades Section -->
+        <section id="universidades" class="d-none fade-in">
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-6 mb-4 sm:mb-6">
+                <h2 class="h4 sm:h3 md:h2 fw-bold uclv-blue mb-4 sm:mb-6">
+                    <i class="bi bi-building me-2"></i>Universidad Central "Marta Abreu" de Las Villas
+                </h2>
+                
+                <div class="row row-cols-1 row-cols-md-2 g-4 sm:g-6 mb-6 sm:mb-8">
+                    <div class="col">
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 sm:p-6 rounded-xl h-100" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);">
+                            <h3 class="h5 fw-bold uclv-blue mb-2 sm:mb-3 d-flex align-items-center">
+                                <i class="bi bi-bullseye icon-medium me-2"></i>Misión
+                            </h3>
+                            <p class="text-gray-700 mb-0" style="font-size: 0.875rem; line-height: 1.6;">
+                                Formar profesionales competentes en las ciencias técnicas, agropecuarias, pedagógicas, 
+                                económicas, sociales, humanísticas, exactas y de la cultura física, mediante la educación 
+                                de pregrado, la superación continua y el posgrado, basada en el desarrollo de las ciencias, 
+                                la tecnología y la innovación, con calidad, integralidad y patriotismo.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 sm:p-6 rounded-xl h-100" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                            <h3 class="h5 fw-bold uclv-gold mb-2 sm:mb-3 d-flex align-items-center">
+                                <i class="bi bi-eye icon-medium me-2"></i>Visión
+                            </h3>
+                            <p class="text-gray-700 mb-0" style="font-size: 0.875rem; line-height: 1.6;">
+                                Somos una universidad de Excelencia, comprometida con el proyecto social cubano. 
+                                Centramos nuestro accionar en la construcción del socialismo próspero y sostenible 
+                                hasta 2030, formando profesionales integrales con profundo sentido humanista.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="row row-cols-2 row-cols-md-4 g-3 sm:g-4 mb-6 sm:mb-8">
+                    <div class="col">
+                        <div class="bg-uclv-blue text-white p-3 sm:p-4 rounded-xl text-center h-100">
+                            <div class="h3 fw-bold mb-1">12</div>
+                            <div class="mb-0" style="font-size: 0.75rem;">Facultades</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="bg-uclv-gold text-white p-3 sm:p-4 rounded-xl text-center h-100">
+                            <div class="h3 fw-bold mb-1">55</div>
+                            <div class="mb-0" style="font-size: 0.75rem;">Carreras</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="bg-success text-white p-3 sm:p-4 rounded-xl text-center h-100">
+                            <div class="h3 fw-bold mb-1">41</div>
+                            <div class="mb-0" style="font-size: 0.75rem;">Acreditados</div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <font color="black"><div class="bg-purple-600 text-white p-3 sm:p-4 rounded-xl text-center h-100">
+                            <div class="h3 fw-bold mb-1">9500</div>
+                            <div class="mb-0" style="font-size: 0.75rem;">Estudiantes</div></font>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campus Images -->
+                <div class="row row-cols-1 row-cols-sm-2 g-3 sm:g-4 mb-6 sm:mb-8">
+                    <div class="col">
+                        <img src="estatua_marta_abreu.jpg" alt="Estatua Marta Abreu" class="rounded-xl shadow-md w-100" style="height: 492px; object-fit: cover;">
+                    </div>
+                    <div class="col">
+                        <img src="11.jpeg" alt="Edificio Azul UCLV" class="rounded-xl shadow-md w-100" style="height: 492px; object-fit: cover;">
+                    </div>
+                </div>
+
+                <!-- Facultades -->
+                <div class="mb-6 sm:mb-8">
+                    <h3 class="h5 sm:h4 fw-bold uclv-blue mb-3 sm:mb-4">
+                        <i class="bi bi-book-fill me-2"></i>Facultades
+                    </h3>
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-2 sm:g-3">
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-flower1 icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Ciencias Agropecuarias</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-currency-dollar icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Ciencias Económicas</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-people icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Ciencias Sociales</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-building icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Construcciones</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-basketball icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Cultura Física y Deporte</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-book icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Ciencias Pedagógicas</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-pen icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Humanidades</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-lightning icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Ingeniería Eléctrica</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-gear icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Ingeniería Mecánica e Industrial</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-flask icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Química-Farmacia</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-calculator icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">Matemática Física y Computación</span>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-2 sm:p-3 rounded-lg d-flex align-items-center">
+                                <i class="bi bi-shield-shaded icon-small me-2 uclv-blue"></i>
+                                <span class="text-gray-700" style="font-size: 0.75rem;">IHMSN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other Universities -->
+                <div>
+                    <h3 class="h5 sm:h4 fw-bold uclv-blue mb-3 sm:mb-4">
+                        <i class="bi bi-mortarboard-fill me-2"></i>Otras Universidades Cubanas
+                    </h3>
+                    <div class="row row-cols-2 row-cols-sm-2 row-cols-lg-3 g-2 sm:g-3">
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de La Habana</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Oriente</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Camagüey</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Matanzas</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Cienfuegos</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Sancti Spíritus</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Ciego de Ávila</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Las Tunas</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Holguín</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Granma</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">Universidad de Guantánamo</div></div>
+                        <div class="col"><div class="bg-gray-50 p-2 sm:p-3 rounded-lg text-gray-700" style="font-size: 0.75rem;">UCI - Ciencias Informáticas</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guía Section -->
+        <section id="guia" class="d-none fade-in">
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-6 mb-4 sm:mb-6">
+                <h2 class="h4 sm:h3 md:h2 fw-bold uclv-blue mb-4 sm:mb-6">
+                    <i class="bi bi-journal-bookmark-fill me-2"></i>Guía de Ingreso a la Educación Superior
+                </h2>
+                
+                <!-- Ingreso Process -->
+                <div class="mb-6 sm:mb-8">
+                    <h3 class="h5 sm:h4 fw-bold uclv-blue mb-3 sm:mb-4">
+                        <i class="bi bi-bullseye me-2"></i>Proceso de Ingreso
+                    </h3>
+                    <div class="bg-blue-50 p-3 sm:p-4 rounded-xl mb-3 sm:mb-4">
+                        <p class="text-gray-700 mb-2 sm:mb-3" style="font-size: 0.875rem;">
+                            El ingreso a la universidad consta de dos momentos diferentes:
+                        </p>
+                        <ol class="list-decimal ps-4 mb-0 text-gray-700" style="font-size: 0.875rem;">
+                            <li class="mb-1">La obtención de una plaza para la Educación Superior por alguna de las vías de acceso establecidas.</li>
+                            <li>Realizar el proceso de matrícula convocado al inicio de cada curso académico por cada institución de Educación Superior (IES).</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Course Types -->
+                <div class="mb-6 sm:mb-8">
+                    <h3 class="h5 sm:h4 fw-bold uclv-blue mb-3 sm:mb-4">
+                        <i class="bi bi-book-fill me-2"></i>Tipos de Curso
+                    </h3>
+                    
+                    <div class="d-flex flex-column gap-3 sm:gap-4">
+                        <div class="border-start border-4 border-uclv-blue ps-3 sm:ps-4 py-2">
+                            <h4 class="fw-bold uclv-blue mb-1 sm:mb-2" style="font-size: 0.875rem;">Curso Diurno</h4>
+                            <ul class="list-disc ps-4 mb-0 text-gray-700" style="font-size: 0.75rem;">
+                                <li class="mb-1">Base: realización de pruebas de ingreso</li>
+                                <li class="mb-1">Vías: preuniversitario (concurso), Orden 18</li>
+                                <li class="mb-1">Cada vía tiene plan de plazas independiente</li>
+                                <li>Excepciones: ganadores de olimpiadas, mejores graduados ETP</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-start border-4 border-uclv-gold ps-3 sm:ps-4 py-2">
+                            <h4 class="fw-bold uclv-gold mb-1 sm:mb-2" style="font-size: 0.875rem;">Curso por Encuentro</h4>
+                            <ul class="list-disc ps-4 mb-0 text-gray-700" style="font-size: 0.75rem;">
+                                <li class="mb-1">Disponible para cualquier ciudadano</li>
+                                <li class="mb-1">No requiere pruebas de ingreso</li>
+                                <li class="mb-1">Solicitud de hasta 3 carreras</li>
+                                <li>Otorgamiento por índice académico</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="border-start border-4 border-success ps-3 sm:ps-4 py-2">
+                            <h4 class="fw-bold text-success mb-1 sm:mb-2" style="font-size: 0.875rem;">Educación a Distancia</h4>
+                            <ul class="list-disc ps-4 mb-0 text-gray-700" style="font-size: 0.75rem;">
+                                <li class="mb-1">Basado en autoaprendizaje</li>
+                                <li class="mb-1">Solo exámenes de suficiencia</li>
+                                <li class="mb-1">No requiere vínculo laboral</li>
+                                <li>Otorgamiento por índice académico</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents Required -->
+                <div class="mb-6 sm:mb-8">
+                    <h3 class="h5 sm:h4 fw-bold uclv-blue mb-3 sm:mb-4">
+                        <i class="bi bi-file-earmark-text me-2"></i>Documentos para Matrícula
+                    </h3>
+                    <div class="bg-gray-50 p-3 sm:p-4 rounded-xl">
+                        <h4 class="fw-bold mb-2" style="font-size: 0.875rem;">En todos los casos:</h4>
+                        <ul class="list-disc ps-4 mb-3 text-gray-700" style="font-size: 0.75rem;">
+                            <li class="mb-1">Carné de Identidad</li>
+                            <li>Certificado de Graduado o Certificación de Estudios Terminados (original y copia)</li>
+                        </ul>
+                        <h4 class="fw-bold mb-2" style="font-size: 0.875rem;">Para varones (Curso Diurno):</h4>
+                        <ul class="list-disc ps-4 mb-0 text-gray-700" style="font-size: 0.75rem;">
+                            <li class="mb-1">Boleta de cumplimiento del SMA (si aplicable)</li>
+                            <li>Anexo 1 del Comité Militar sobre situación militar (si no cumplió SMA)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="mb-6 sm:mb-8">
+                    <h3 class="h5 sm:h4 fw-bold uclv-blue mb-3 sm:mb-4">
+                        <i class="bi bi-question-circle-fill me-2"></i>Preguntas Frecuentes
+                    </h3>
+                    <div class="d-flex flex-column gap-2 sm:gap-3">
+                        <div class="border rounded-lg">
+                            <button onclick="toggleAccordion('faq1')" class="w-100 px-3 sm:px-4 py-2 sm:py-3 text-start fw-bold uclv-blue d-flex justify-content-between align-items-center border-0 bg-transparent" style="font-size: 0.875rem;">
+                                ¿Cuántas convocatorias de exámenes existen?
+                                <i class="bi bi-chevron-down" id="faq1-icon"></i>
+                            </button>
+                            <div id="faq1" class="accordion-content px-3 sm:px-4">
+                                <p class="py-2 sm:py-3 text-gray-700 mb-0" style="font-size: 0.75rem;">
+                                    Existen dos oportunidades: la convocatoria ordinaria (mayo) para todos los ciudadanos, 
+                                    y la extraordinaria para casos excepcionales justificados.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="border rounded-lg">
+                            <button onclick="toggleAccordion('faq2')" class="w-100 px-3 sm:px-4 py-2 sm:py-3 text-start fw-bold uclv-blue d-flex justify-content-between align-items-center border-0 bg-transparent" style="font-size: 0.875rem;">
+                                ¿Cómo llenar la boleta de solicitud?
+                                <i class="bi bi-chevron-down" id="faq2-icon"></i>
+                            </button>
+                            <div id="faq2" class="accordion-content px-3 sm:px-4">
+                                <p class="py-2 sm:py-3 text-gray-700 mb-0" style="font-size: 0.75rem;">
+                                    Las primeras opciones deben ser las de mayor interés. Puedes solicitar hasta 10 carreras, 
+                                    pero no estás obligado a llenar todas. Considera los cierres escalafonarios de años anteriores.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="border rounded-lg">
+                            <button onclick="toggleAccordion('faq3')" class="w-100 px-3 sm:px-4 py-2 sm:py-3 text-start fw-bold uclv-blue d-flex justify-content-between align-items-center border-0 bg-transparent" style="font-size: 0.875rem;">
+                                ¿Qué es el Ciclo Corto?
+                                <i class="bi bi-chevron-down" id="faq3-icon"></i>
+                            </button>
+                            <div id="faq3" class="accordion-content px-3 sm:px-4">
+                                <p class="py-2 sm:py-3 text-gray-700 mb-0" style="font-size: 0.75rem;">
+                                    Es una formación profesional de 2-3 años con enfoque teórico-práctico. 
+                                    Supera al técnico medio pero es inferior a la carrera universitaria completa.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="border rounded-lg">
+                            <button onclick="toggleAccordion('faq4')" class="w-100 px-3 sm:px-4 py-2 sm:py-3 text-start fw-bold uclv-blue d-flex justify-content-between align-items-center border-0 bg-transparent" style="font-size: 0.875rem;">
+                                ¿Qué hacer si no me gusta la carrera alcanzada?
+                                <i class="bi bi-chevron-down" id="faq4-icon"></i>
+                            </button>
+                            <div id="faq4" class="accordion-content px-3 sm:px-4">
+                                <p class="py-2 sm:py-3 text-gray-700 mb-0" style="font-size: 0.75rem;">
+                                    Puedes solicitar en la CIP presentarte nuevamente a exámenes el próximo año, 
+                                    o optar por Concurso, Curso por Encuentros o Educación a Distancia.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="border rounded-lg">
+                            <button onclick="toggleAccordion('faq5')" class="w-100 px-3 sm:px-4 py-2 sm:py-3 text-start fw-bold uclv-blue d-flex justify-content-between align-items-center border-0 bg-transparent" style="font-size: 0.875rem;">
+                                ¿Cómo reclamar una calificación?
+                                <i class="bi bi-chevron-down" id="faq5-icon"></i>
+                            </button>
+                            <div id="faq5" class="accordion-content px-3 sm:px-4">
+                                <p class="py-2 sm:py-3 text-gray-700 mb-0" style="font-size: 0.75rem;">
+                                    Puedes formular reclamación en 24 horas. El tribunal recalifica en 48 horas. 
+                                    Si la nota supera 40 puntos, puedes solicitar ver el examen.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vías de Ingreso -->
+                <div>
+                    <h3 class="h5 sm:h4 fw-bold uclv-blue mb-3 sm:mb-4">
+                        <i class="bi bi-rocket-takeoff me-2"></i>Vías de Ingreso
+                    </h3>
+                    <div class="row row-cols-1 row-cols-sm-2 g-3 sm:g-4">
+                        <div class="col">
+                            <div class="bg-blue-50 p-3 sm:p-4 rounded-xl h-100">
+                                <h4 class="fw-bold uclv-blue mb-1 sm:mb-2" style="font-size: 0.875rem;">Preuniversitario (Grado 12)</h4>
+                                <p class="text-gray-700 mb-0" style="font-size: 0.75rem;">Exámenes de ingreso con tres otorgamientos: aprobados, desaprobados, no presentados</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-3 sm:p-4 rounded-xl h-100">
+                                <h4 class="fw-bold uclv-blue mb-1 sm:mb-2" style="font-size: 0.875rem;">Concurso</h4>
+                                <p class="text-gray-700 mb-0" style="font-size: 0.75rem;">Hasta 28 años, incluye estudiantes que quieren cambiar de carrera o egresados ETP</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-3 sm:p-4 rounded-xl h-100">
+                                <h4 class="fw-bold uclv-blue mb-1 sm:mb-2" style="font-size: 0.875rem;">Orden 18</h4>
+                                <p class="text-gray-700 mb-0" style="font-size: 0.75rem;">Para jóvenes que cumplen Servicio Militar Activo como estímulo</p>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="bg-blue-50 p-3 sm:p-4 rounded-xl h-100">
+                                <h4 class="fw-bold uclv-blue mb-1 sm:mb-2" style="font-size: 0.875rem;">Servicio Militar Femenino</h4>
+                                <p class="text-gray-700 mb-0" style="font-size: 0.75rem;">Para jóvenes que cumplen Servicio Militar Voluntario Femenino</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto Section -->
+        <section id="contacto" class="d-none fade-in">
+            <div class="bg-white rounded-xl sm:rounded-2xl shadow-xl p-4 sm:p-6 mb-4 sm:mb-6">
+                <h2 class="h4 sm:h3 md:h2 fw-bold uclv-blue mb-4 sm:mb-6">
+                    <i class="bi bi-telephone-fill me-2"></i>Contacto
+                </h2>
+                
+                <div class="row row-cols-1 row-cols-md-2 g-4 sm:g-6 mb-6 sm:mb-8">
+                    <div class="col">
+                        <div class="gradient-blue text-white p-4 sm:p-6 rounded-xl h-100">
+                            <h3 class="h5 fw-bold mb-3 sm:mb-4 d-flex align-items-center">
+                                <i class="bi bi-building icon-medium me-2"></i>Gabinete de Orientación
+                            </h3>
+                            <div class="d-flex flex-column gap-2 sm:gap-3">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-telephone-fill icon-medium me-2 sm:me-3"></i>
+                                    <div>
+                                        <p class="fw-bold mb-0" style="font-size: 0.75rem;">Teléfono Principal</p>
+                                        <p class="mb-0" style="font-size: 1rem;">4228-1108</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-geo-alt-fill icon-medium me-2 sm:me-3"></i>
+                                    <div>
+                                        <p class="fw-bold mb-0" style="font-size: 0.75rem;">Dirección</p>
+                                        <p class="mb-0" style="font-size: 0.75rem;">Universidad Central "Marta Abreu" de Las Villas</p>
+                                        <p class="mb-0" style="font-size: 0.75rem;">Carretera a Camajuaní km 5½</p>
+                                        <p class="mb-0" style="font-size: 0.75rem;">Santa Clara, Villa Clara, Cuba</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-building icon-medium me-2 sm:me-3"></i>
+                                    <div>
+                                        <p class="fw-bold mb-0" style="font-size: 0.75rem;">Departamento</p>
+                                        <p class="mb-0" style="font-size: 0.75rem;">Dirección de Ingreso y Ubicación Laboral</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="gradient-gold text-white p-4 sm:p-6 rounded-xl h-100">
+                            <h3 class="h5 fw-bold mb-3 sm:mb-4 d-flex align-items-center">
+                                <i class="bi bi-clock-fill icon-medium me-2"></i>Horario de Atención
+                            </h3>
+                            <div class="d-flex flex-column gap-2 sm:gap-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span style="font-size: 0.75rem;">Lunes - Viernes</span>
+                                    <span class="fw-bold" style="font-size: 0.75rem;">7:30 AM - 4:30 PM</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span style="font-size: 0.75rem;">Sábado</span>
+                                    <span class="fw-bold" style="font-size: 0.75rem;">8:00 AM - 12:00 PM</span>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span style="font-size: 0.75rem;">Domingo</span>
+                                    <span class="fw-bold" style="font-size: 0.75rem;">Cerrado</span>
+                                </div>
+                                <div class="mt-3 sm:mt-4 pt-3 sm:pt-4 border-top border-yellow-400">
+                                    <p class="mb-0" style="font-size: 0.75rem;">
+                                        <strong>Comisión de Ingreso Provincial (CIP):</strong><br>
+                                        Teléfono: 4228-1108
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <!-- Additional Info -->
+                <div class="bg-blue-50 p-4 sm:p-6 rounded-xl">
+                    <h3 class="h5 fw-bold uclv-blue mb-3 sm:mb-4">
+                        <i class="bi bi-info-circle-fill me-2"></i>Información Adicional
+                    </h3>
+                    <div class="row row-cols-1 row-cols-sm-3 g-3 sm:g-4">
+                        <div class="col text-center">
+                            <i class="bi bi-globe icon-medium mb-2 d-block uclv-blue"></i>
+                            <p class="fw-bold mb-0" style="font-size: 0.75rem;">Sitio Web</p>
+                            <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">www.uclv.edu.cu</p>
+                        </div>
+                        <div class="col text-center">
+                            <i class="bi bi-envelope-fill icon-medium mb-2 d-block uclv-blue"></i>
+                            <p class="fw-bold mb-0" style="font-size: 0.75rem;">Email General</p>
+                            <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">uclvcontacto@uclv.cu</p>
+                        </div>
+                        <div class="col text-center">
+                            <i class="bi bi-phone-fill icon-medium mb-2 d-block uclv-blue"></i>
+                            <p class="fw-bold mb-0" style="font-size: 0.75rem;">Redes Sociales</p>
+                            <p class="text-gray-600 mb-0" style="font-size: 0.75rem;">@UCLVCU</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Career Detail Modal -->
+    <div id="careerModal" class="position-fixed top-0 start-0 w-100 h-100 bg-black bg-opacity-50 d-none align-items-center justify-content-center z-50 modal">
+        <div class="bg-white rounded-xl sm:rounded-2xl" style="max-width: 900px; width: 90%; max-height: 90vh; overflow-y: auto;">
+            <div class="position-sticky top-0 bg-uclv-blue text-white p-3 sm:p-4 rounded-top-xl sm:rounded-top-2xl d-flex justify-content-between align-items-center">
+                <h3 id="modalTitle" class="h5 fw-bold mb-0"></h3>
+                <button onclick="closeModal()" class="text-white hover:text-gray-200 border-0 bg-transparent fs-2" aria-label="Cerrar">&times;</button>
+            </div>
+            <div id="modalContent" class="p-3 sm:p-4 md:p-6">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-uclv-blue text-white py-6 sm:py-8 mt-6 sm:mt-8">
+        <div class="container-fluid px-3 sm:px-4">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 sm:g-6 mb-4 sm:mb-6">
+                <div class="col">
+                    <h4 class="fw-bold mb-2 sm:mb-3 d-flex align-items-center">
+                        <img src="Logo_uclv.png" alt="UCLV" class="rounded-circle bg-white me-2" style="height: 40px; width: 40px;">
+                        UCLV
+                    </h4>
+                    <p class="text-blue-200 mb-0" style="font-size: 0.75rem;">
+                        Universidad Central "Marta Abreu" de Las Villas<br>
+                        Acreditada de Excelencia
+                    </p>
+                </div>
+                <div class="col">
+                    <h4 class="fw-bold mb-2 sm:mb-3" style="font-size: 0.875rem;">Enlaces Rápidos</h4>
+                    <ul class="list-unstyled mb-0 text-blue-200" style="font-size: 0.75rem;">
+                        <li class="mb-1"><button onclick="showSection('inicio')" class="hover:text-white border-0 bg-transparent text-blue-200">Inicio</button></li>
+                        <li class="mb-1"><button onclick="showSection('carreras')" class="hover:text-white border-0 bg-transparent text-blue-200">Carreras</button></li>
+                        <li class="mb-1"><button onclick="showSection('guia')" class="hover:text-white border-0 bg-transparent text-blue-200">Guía de Ingreso</button></li>
+                        <li><button onclick="showSection('contacto')" class="hover:text-white border-0 bg-transparent text-blue-200">Contacto</button></li>
+                    </ul>
+                </div>
+                <div class="col">
+                    <h4 class="fw-bold mb-2 sm:mb-3" style="font-size: 0.875rem;">Contacto</h4>
+                    <ul class="list-unstyled mb-0 text-blue-200" style="font-size: 0.75rem;">
+                        <li class="mb-1"><i class="bi bi-telephone-fill me-2"></i>4228-1108</li>
+                        <li class="mb-1"><i class="bi bi-geo-alt-fill me-2"></i>Santa Clara, Villa Clara</li>
+                        <li><i class="bi bi-globe me-2"></i>www.uclv.edu.cu</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top border-blue-800 pt-3 sm:pt-4 text-center text-blue-200" style="font-size: 0.75rem;">
+                <p class="mb-1">&copy; 2026 Universidad Central "Marta Abreu" de Las Villas. Todos los derechos reservados.</p>
+                <p class="mb-0">Gabinete de Orientación Vocacional y Profesional</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Career Data
+        const careers = [
+            // Ciencias Agropecuarias
+            { name: "Agronomía", category: "agropecuarias", university: "UCLV", description: "Profesional integral encargado de la producción agropecuaria, capaz de gestionar recursos naturales, humanos y tecnológicos para garantizar producciones estables y de calidad.", fields: ["Fitotecnia", "Zootecnia", "Manejo de suelos", "Manejo del agua", "Mecanización agropecuaria", "Sanidad vegetal"], spheres: ["Empresas agropecuarias", "Centros de investigación", "Servicios de extensión agraria", "Comercialización", "Sector bancario", "Centros de formación"] },
+            { name: "Biología", category: "agropecuarias", university: "UCLV", description: "Forma profesionales capaces de estudiar los seres vivos desde sus bases moleculares hasta su interacción con el medio ambiente.", fields: ["Biología Molecular", "Taxonomía", "Genética", "Biotecnología", "Ecología", "Conservación"], spheres: ["Áreas protegidas", "Centros de investigación", "Jardines botánicos", "Laboratorios", "Museos", "Consultorías ambientales"] },
+            { name: "Ingeniería Agrícola", category: "agropecuarias", university: "UCLV", description: "Diseñar, administrar y ejecutar sistemas de ingeniería aplicados a la producción agropecuaria.", fields: ["Mecanización", "Riego y drenaje", "Poscosecha", "Energías alternativas"], spheres: ["Unidades de producción", "Talleres de mantenimiento", "Investigación", "Docencia", "Empresas agroindustriales"] },
+            { name: "Medicina Veterinaria", category: "agropecuarias", university: "UCLV", description: "Atención de la salud animal, producción pecuaria y protección de la salud pública.", fields: ["Clínica veterinaria", "Producción animal", "Sanidad animal", "Higiene de alimentos", "Salud pública"], spheres: ["Clínicas veterinarias", "Empresas pecuarias", "Laboratorios", "Investigación", "Organismos de control sanitario"] },
+            { name: "Educación Agropecuaria", category: "agropecuarias", university: "UCLV", description: "Integrar conocimientos de ciencias agropecuarias con didáctica y gestión educativa.", fields: ["Pedagogía", "Ciencias Agropecuarias", "Gestión educativa", "Extensión agraria"], spheres: ["Escuelas técnicas", "Educación superior", "Centros de capacitación", "Proyectos de desarrollo rural"] },
+            
+            // Ciencias Económicas
+            { name: "Contabilidad y Finanzas", category: "economicas", university: "UCLV", description: "Resolver problemas del ejercicio profesional en entorno de descentralización y nuevas formas de propiedad.", fields: ["Contabilidad", "Auditoría", "Finanzas", "Tributación"], spheres: ["Organizaciones estatales", "Sector no productivo", "Sistema financiero", "Formas no estatales", "Educación superior"] },
+            { name: "Economía", category: "economicas", university: "UCLV", description: "Proyectar y ejecutar eficientemente el desarrollo de ramas, territorios y economía nacional.", fields: ["Economía Global", "Administración de Empresas", "Planificación"], spheres: ["Organismos estatales", "Gobierno local", "Sistema bancario", "Empresas", "Docencia"] },
+            { name: "Turismo", category: "economicas", university: "UCLV", description: "Gestionar servicios de excelencia en actividades de turismo, viajes y hospitalidad.", fields: ["Gestión turística", "Hospitalidad", "Viajes", "Comercialización"], spheres: ["Agencias de viajes", "Alojamientos", "Transporte", "Entidades de ocio", "Consultoría turística"] },
+            { name: "Educación en Economía", category: "economicas", university: "UCLV", description: "Dirección del proceso formativo en familias Economía, Servicios y Servicios Sociales de la ETP.", fields: ["Pedagogía", "Economía", "Gestión educativa"], spheres: ["Institutos politécnicos", "Entidades laborales", "Comunidad"] },
+            
+            // Ciencias Sociales
+            { name: "Derecho", category: "sociales", university: "UCLV", description: "Formar juristas con sólida preparación científica, ética y política para actuar en todas las ramas del Derecho.", fields: ["Derecho Civil", "Derecho Penal", "Derecho Administrativo", "Derecho Laboral"], spheres: ["Organismos", "Bufetes", "Fiscalías", "Tribunales", "Docencia"] },
+            { name: "Filosofía", category: "sociales", university: "UCLV", description: "Diálogo racional, crítico y transformador con tendencias filosóficas marxistas y de izquierda.", fields: ["Historia de filosofía", "Ética", "Epistemología", "Filosofía política"], spheres: ["Centros de investigación", "Docencia", "Organizaciones sociales"] },
+            { name: "Psicología", category: "sociales", university: "UCLV", description: "Estudiar al ser humano como individualidad y parte del colectivo, actuando en transformación de la vida.", fields: ["Psicología clínica", "Psicología educativa", "Psicología social", "Psicología laboral"], spheres: ["Instituciones educativas", "Salud", "Organizaciones laborales", "Comunidad"] },
+            { name: "Sociología", category: "sociales", university: "UCLV", description: "Diagnosticar, evaluar y contribuir a solución de problemas sociales.", fields: ["Teorías sociológicas", "Investigación social", "Políticas sociales"], spheres: ["Investigación", "Docencia", "Asesoría", "Gestión de políticas"] },
+            { name: "Gestión Sociocultural", category: "sociales", university: "UCLV", description: "Incidir en proyectos y procesos socioculturales desde visión holística y humanista.", fields: ["Gestión cultural", "Desarrollo comunitario", "Animación sociocultural"], spheres: ["Instituciones culturales", "Gobierno local", "Organizaciones sociales"] },
+            { name: "Trabajo Social", category: "sociales", university: "UCLV", description: "Mediar entre instituciones y ciudadanía, intervenir en problemáticas sensibles.", fields: ["Intervención social", "Políticas sociales", "Desarrollo comunitario"], spheres: ["Gobierno municipal", "Salud", "Educación", "Seguridad social"] },
+            
+            // Construcciones
+            { name: "Arquitectura", category: "construcciones", university: "UCLV", description: "Creación de entorno confortable en ambientes exteriores e interiores.", fields: ["Proyección", "Construcción", "Paisajismo", "Diseño"], spheres: ["Obras", "Proyectos", "Mantenimiento", "Inversión"] },
+            { name: "Ingeniería Civil", category: "construcciones", university: "UCLV", description: "Producción de construcciones: planeamiento, proyección, diseño y ejecución.", fields: ["Estructuras", "Vías", "Hidráulica", "Geotecnia"], spheres: ["Construcción", "Proyectos", "Investigación", "Dirección de obras"] },
+            { name: "Ingeniería Hidráulica", category: "construcciones", university: "UCLV", description: "Explotación racional de recursos hidráulicos.", fields: ["Acueductos", "Alcantarillado", "Control de inundaciones", "Tratamiento de residuales"], spheres: ["Obras hidráulicas", "Proyectos", "Investigación"] },
+            { name: "Educación Construcción", category: "construcciones", university: "UCLV", description: "Formación de técnicos y obreros en construcción.", fields: ["Pedagogía", "Construcción", "Gestión educativa"], spheres: ["Escuelas técnicas", "Centros de capacitación"] },
+            
+            // Cultura Física
+            { name: "Cultura Física", category: "deporte", university: "UCLV", description: "Desarrollo de actividades físicas, deportivas y recreativas para mejorar salud y calidad de vida.", fields: ["Educación Física", "Deporte", "Recreación", "Cultura física terapéutica"], spheres: ["Escuelas", "Centros deportivos", "Comunidad", "Salud"] },
+            
+            // Pedagógicas
+            { name: "Educación Artística", category: "pedagogicas", university: "UCLV", description: "Formación de docentes en educación artística.", fields: ["Música", "Artes plásticas", "Danza", "Teatro"], spheres: ["Escuelas", "Centros culturales", "Comunidad"] },
+            { name: "Educación Logopedia", category: "pedagogicas", university: "UCLV", description: "Atención de trastornos del lenguaje y audición.", fields: ["Logopedia", "Foniatría", "Audiología"], spheres: ["Escuelas", "Centros de diagnóstico", "Hospitales"] },
+            { name: "Educación Pedagogía-Psicología", category: "pedagogicas", university: "UCLV", description: "Formación de profesores y psicopedagogos.", fields: ["Pedagogía", "Psicología", "Orientación educativa"], spheres: ["Escuelas", "Centros de diagnóstico", "Universidades"] },
+            { name: "Educación Prescolar", category: "pedagogicas", university: "UCLV", description: "Educación de niños en edad preescolar.", fields: ["Educación inicial", "Desarrollo infantil"], spheres: ["Círculos infantiles", "Escuelas primarias"] },
+            { name: "Educación Especial", category: "pedagogicas", university: "UCLV", description: "Atención educativa a niños con necesidades especiales.", fields: ["Educación especial", "Inclusión"], spheres: ["Escuelas especiales", "Centros de diagnóstico"] },
+            { name: "Educación Primaria", category: "pedagogicas", university: "UCLV", description: "Formación de maestros de educación primaria.", fields: ["Pedagogía", "Didáctica"], spheres: ["Escuelas primarias"] },
+            { name: "Educación Biología", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de biología.", fields: ["Biología", "Pedagogía"], spheres: ["Secundarias", "Preuniversitarios"] },
+            { name: "Educación Español-Literatura", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de español y literatura.", fields: ["Lengua española", "Literatura", "Pedagogía"], spheres: ["Secundarias", "Preuniversitarios"] },
+            { name: "Educación Lengua Extranjera", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de lenguas extranjeras.", fields: ["Inglés", "Pedagogía"], spheres: ["Secundarias", "Preuniversitarios", "Universidades"] },
+            { name: "Educación Física", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de educación física.", fields: ["Educación física", "Deporte", "Pedagogía"], spheres: ["Escuelas", "Centros deportivos"] },
+            { name: "Educación Geografía", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de geografía.", fields: ["Geografía", "Pedagogía"], spheres: ["Secundarias", "Preuniversitarios"] },
+            { name: "Educación Informática", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de informática.", fields: ["Informática", "Pedagogía"], spheres: ["Escuelas", "Centros de computación"] },
+            { name: "Educación Laboral", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de educación laboral.", fields: ["Tecnología", "Pedagogía"], spheres: ["Escuelas", "Centros de capacitación"] },
+            { name: "Educación Matemática", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de matemática.", fields: ["Matemática", "Pedagogía"], spheres: ["Secundarias", "Preuniversitarios"] },
+            { name: "Educación Química", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de química.", fields: ["Química", "Pedagogía"], spheres: ["Secundarias", "Preuniversitarios"] },
+            { name: "Educación Marxismo-Historia", category: "pedagogicas", university: "UCLV", description: "Formación de profesores de marxismo e historia.", fields: ["Marxismo", "Historia", "Pedagogía"], spheres: ["Secundarias", "Preuniversitarios", "Universidades"] },
+            
+            // Humanidades
+            { name: "Comunicación Social", category: "humanidades", university: "UCLV", description: "Agente de cambio capaz de promover justicia social, identidad nacional y participación ciudadana.", fields: ["Comunicación organizacional", "Comunicación política", "Comunicación digital"], spheres: ["Medios", "Empresas", "Instituciones", "Comunidad"] },
+            { name: "Lengua Inglesa", category: "humanidades", university: "UCLV", description: "Dominio de inglés y segunda lengua extranjera con perfiles en lingüística o traducción.", fields: ["Lingüística", "Traducción", "Interpretación"], spheres: ["Educación superior", "Relaciones internacionales", "Editoriales", "Turismo"] },
+            { name: "Letras", category: "humanidades", university: "UCLV", description: "Formación humanista en lingüística, literatura y filología.", fields: ["Lingüística hispánica", "Literatura", "Filología"], spheres: ["Cultura", "Editorial", "Docencia", "Medios"] },
+            { name: "Periodismo", category: "humanidades", university: "UCLV", description: "Producción infocomunicativa y construcción del discurso periodístico.", fields: ["Periodismo impreso", "Audiovisual", "Digital"], spheres: ["Medios", "Agencias", "Instituciones", "Digital"] },
+            
+            // Ingeniería Eléctrica
+            { name: "Ingeniería Eléctrica", category: "electrica", university: "UCLV", description: "Proyección y explotación de instalaciones de generación, transporte y distribución de energía eléctrica.", fields: ["Generación", "Redes eléctricas", "Sistemas electromecánicos"], spheres: ["Plantas generadoras", "Redes", "Industria", "Servicios"] },
+            { name: "Ingeniería en Automática", category: "electrica", university: "UCLV", description: "Automatización de sistemas de producción y control automático.", fields: ["Control automático", "Instrumentación", "Computación"], spheres: ["Industria", "Agricultura", "Salud", "Transporte"] },
+            { name: "Ingeniería Telecomunicaciones", category: "electrica", university: "UCLV", description: "Desarrollo y gestión de sistemas de telecomunicaciones y electrónica.", fields: ["Telecomunicaciones", "Electrónica", "Redes"], spheres: ["Sistemas electrónicos", "Redes", "Servicios", "Enseñanza"] },
+            
+            // Ingeniería Mecánica
+            { name: "Ingeniería Industrial", category: "mecanica", university: "UCLV", description: "Diseño y operación de sistemas de producción con eficiencia y calidad.", fields: ["Organización de producción", "Calidad", "Eficiencia"], spheres: ["Industria", "Servicios", "Consultoría"] },
+            { name: "Ingeniería Mecánica", category: "mecanica", university: "UCLV", description: "Máquinas, equipos e instalaciones industriales.", fields: ["Diseño", "Construcción", "Explotación"], spheres: ["Industria", "Proyectos", "Mantenimiento"] },
+            { name: "Educación Mecánica", category: "mecanica", university: "UCLV", description: "Formación de técnicos en mecánica.", fields: ["Mecánica", "Pedagogía"], spheres: ["Escuelas técnicas", "Centros de capacitación"] },
+            
+            // Química-Farmacia
+            { name: "Ciencias Farmacéuticas", category: "quimica", university: "UCLV", description: "Producción y uso de medicamentos, suplementos y cosméticos.", fields: ["Farmacia", "Biotecnología", "Servicios farmacéuticos"], spheres: ["Industria farmacéutica", "Hospitales", "Farmacias", "Investigación"] },
+            { name: "Química", category: "quimica", university: "UCLV", description: "Investigación de sustancias, propiedades y transformaciones.", fields: ["Química analítica", "Química orgánica", "Bioquímica"], spheres: ["Investigación", "Industria", "Docencia", "Laboratorios"] },
+            { name: "Ingeniería Química", category: "quimica", university: "UCLV", description: "Producción de productos químicos y bioquímicos.", fields: ["Procesos químicos", "Biotecnología", "Industria"], spheres: ["Industria química", "Petroquímica", "Alimentos", "Investigación"] },
+            
+            // Matemática Física
+            { name: "Ciencias de la Información", category: "matematica", university: "UCLV", description: "Gestión de información, fuentes y necesidades informativas.", fields: ["Bibliotecología", "Archivología", "Gestión documental"], spheres: ["Bibliotecas", "Archivos", "Centros de información"] },
+            { name: "Física", category: "matematica", university: "UCLV", description: "Estudio de fenómenos desde micro mundo hasta universo.", fields: ["Física teórica", "Física experimental", "Física aplicada"], spheres: ["Investigación", "Docencia", "Industria", "Tecnología"] },
+            { name: "Ingeniería en Informática", category: "matematica", university: "UCLV", description: "Automatización de sistemas de información.", fields: ["Desarrollo de software", "Redes", "Bases de datos"], spheres: ["Empresas", "Desarrollo", "Consultoría", "Docencia"] },
+            { name: "Ciencias de la Computación", category: "matematica", university: "UCLV", description: "Desarrollo y control eficiente de capacidades computacionales.", fields: ["Algoritmos", "Inteligencia Artificial", "Sistemas"], spheres: ["Desarrollo", "Investigación", "Docencia"] },
+            { name: "Matemática", category: "matematica", university: "UCLV", description: "Aplicación de técnicas matemáticas a ciencia, técnica y economía.", fields: ["Matemática pura", "Matemática aplicada", "Estadística"], spheres: ["Investigación", "Docencia", "Industria", "Finanzas"] },
+            
+            // Other Universities
+            { name: "Medicina", category: "medicas", university: "Otras", description: "Formación de médicos generales para atención integral de salud.", fields: ["Ciencias básicas", "Clínica", "Atención primaria"], spheres: ["Consultorios", "Hospitales", "Policlínicos", "Comunidad"], provinces: ["Todas las provincias"] },
+            { name: "Estomatología", category: "medicas", university: "Otras", description: "Salud buco-facial y atención estomatológica.", fields: ["Odontología", "Cirugía bucal", "Ortodoncia"], spheres: ["Clínicas", "Hospitales", "Consultorios"], provinces: ["Todas las provincias"] },
+            { name: "Enfermería", category: "medicas", university: "Otras", description: "Cuidado y ayuda a personas sanas y enfermas.", fields: ["Cuidados", "Administración", "Docencia"], spheres: ["Hospitales", "Policlínicos", "Comunidad"], provinces: ["Todas las provincias"] },
+            { name: "Ingeniería Biomédica", category: "tecnicas", university: "Otras", description: "Explotación de dispositivos y tecnologías médicas.", fields: ["Bio-instrumentación", "Tecnologías médicas", "TIC"], spheres: ["Hospitales", "Industria", "Investigación"], provinces: ["La Habana", "Villa Clara"] },
+            { name: "Ingeniería de Minas", category: "tecnicas", university: "Otras", description: "Explotación de macizo rocoso con eficiencia y seguridad.", fields: ["Minería", "Geología", "Medio ambiente"], spheres: ["Empresas mineras", "Proyectos", "Investigación"], provinces: ["Moa", "Holguín"] },
+            { name: "Ingeniería Metalúrgica", category: "tecnicas", university: "Otras", description: "Metales, aleaciones y materiales.", fields: ["Metalurgia", "Materiales", "Procesos"], spheres: ["Industria", "Investigación", "Producción"], provinces: ["Moa", "La Habana"] },
+            { name: "Diseño", category: "arte", university: "Otras", description: "Creación de productos y servicios para satisfacer necesidades.", fields: ["Diseño industrial", "Diseño gráfico", "Diseño de servicios"], spheres: ["Industria", "Agencias", "Consultoría"], provinces: ["La Habana"] },
+            { name: "Arte Teatral", category: "arte", university: "Otras", description: "Actuación, dirección, dramaturgia y teatrología.", fields: ["Actuación", "Dirección", "Dramaturgia"], spheres: ["Teatros", "Compañías", "Docencia"], provinces: ["La Habana"] },
+            { name: "Artes Plásticas", category: "arte", university: "Otras", description: "Pintura, escultura, grabado y conservación.", fields: ["Pintura", "Escultura", "Grabado"], spheres: ["Galerías", "Museos", "Docencia"], provinces: ["La Habana"] },
+            { name: "Música", category: "arte", university: "Otras", description: "Interpretación, composición e investigación musical.", fields: ["Interpretación", "Composición", "Dirección"], spheres: ["Orquestas", "Conservatorios", "Investigación"], provinces: ["La Habana"] },
+            { name: "Relaciones Internacionales", category: "sociales", university: "Otras", description: "Política exterior cubana y relaciones internacionales.", fields: ["Diplomacia", "Comercio internacional", "Cooperación"], spheres: ["MINREX", "Embajadas", "Organismos"], provinces: ["La Habana"] }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCareers(careers);
+        });
+
+        // Show Section
+        function showSection(sectionId) {
+            const sections = ['inicio', 'carreras', 'universidades', 'guia', 'contacto'];
+            sections.forEach(id => {
+                document.getElementById(id).classList.add('d-none');
+                document.getElementById('nav-' + id).classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.remove('d-none');
+            document.getElementById('nav-' + sectionId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('d-none');
+        }
+
+        // Load Careers
+        function loadCareers(careersToLoad) {
+            const grid = document.getElementById('careersGrid');
+            grid.innerHTML = '';
+            
+            careersToLoad.forEach((career, index) => {
+                const col = document.createElement('div');
+                col.className = 'col';
+                const card = document.createElement('div');
+                card.className = 'bg-white border-2 border-blue-100 rounded-xl p-3 sm:p-4 career-card h-100';
+                card.onclick = () => showCareerDetail(career);
+                card.innerHTML = `
+                    <div class="d-flex align-items-start justify-content-between mb-2">
+                        <h3 class="fw-bold uclv-blue mb-0" style="font-size: 0.875rem;">${career.name}</h3>
+                        <span class="text-xs px-2 py-1 rounded ${career.university === 'UCLV' ? 'bg-uclv-blue text-white' : 'bg-gray-500 text-white'}">${career.university}</span>
+                    </div>
+                    <p class="text-gray-600 mb-3 line-clamp-2" style="font-size: 0.75rem;">${career.description}</p>
+                    <div class="d-flex align-items-center justify-content-between">
+                        <font color="white"><span class="text-xs bg-blue-100 text-uclv-blue px-2 py-1 rounded capitalize">${career.category}</span></font>
+                        <span class="text-uclv-blue fw-semibold" style="font-size: 0.75rem;">Ver más <i class="bi bi-arrow-right"></i></span>
+                    </div>
+                `;
+                col.appendChild(card);
+                grid.appendChild(col);
+            });
+        }
+
+        // Search Careers
+        function searchCareers() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = careers.filter(career => 
+                career.name.toLowerCase().includes(searchTerm) ||
+                career.description.toLowerCase().includes(searchTerm) ||
+                career.category.toLowerCase().includes(searchTerm)
+            );
+            loadCareers(filtered);
+        }
+
+        // Filter Careers
+        function filterCareers(type) {
+            if (type === 'uclv') {
+                loadCareers(careers.filter(c => c.university === 'UCLV'));
+            } else if (type === 'otras') {
+                loadCareers(careers.filter(c => c.university === 'Otras'));
+            } else {
+                loadCareers(careers);
+            }
+        }
+
+        // Filter by Category
+        function filterByCategory(category) {
+            const buttons = document.querySelectorAll('.category-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-uclv-blue', 'text-white');
+                btn.classList.add('bg-blue-100', 'text-uclv-blue');
+            });
+            event.target.classList.remove('bg-blue-100', 'text-uclv-blue');
+            event.target.classList.add('bg-uclv-blue', 'text-white');
+            
+            if (category === 'todas') {
+                loadCareers(careers);
+            } else {
+                loadCareers(careers.filter(c => c.category === category));
+            }
+        }
+
+        // Show Career Detail
+        function showCareerDetail(career) {
+            document.getElementById('modalTitle').textContent = career.name;
+            const content = document.getElementById('modalContent');
+            
+            let html = `
+                <div class="mb-4">
+                    <span class="d-inline-block px-3 py-1 rounded-full text-xs sm:text-sm ${career.university === 'UCLV' ? 'bg-uclv-blue text-white' : 'bg-gray-500 text-white'}">${career.university}</span>
+                    <font color="white"><span class="d-inline-block px-3 py-1 rounded-full text-xs sm:text-sm bg-blue-100 text-uclv-blue ms-2 capitalize">${career.category}</span></font>
+                </div>
+                <p class="text-gray-700 mb-4 sm:mb-6" style="font-size: 0.875rem;">${career.description}</p>
+            `;
+            
+            if (career.fields && career.fields.length > 0) {
+                html += `
+                    <div class="mb-4 sm:mb-6">
+                        <h4 class="fw-bold uclv-blue mb-2 sm:mb-3 d-flex align-items-center" style="font-size: 0.875rem;">
+                            <i class="bi bi-bullseye icon-small me-2"></i>Campos de Acción
+                        </h4>
+                        <div class="row row-cols-1 row-cols-sm-2 g-2">
+                            ${career.fields.map(field => `<div class="col"><div class="bg-blue-50 px-3 py-2 rounded-lg text-gray-700" style="font-size: 0.75rem;"><i class="bi bi-check-circle-fill text-success me-2"></i>${field}</div></div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (career.spheres && career.spheres.length > 0) {
+                html += `
+                    <div class="mb-4 sm:mb-6">
+                        <h4 class="fw-bold uclv-blue mb-2 sm:mb-3 d-flex align-items-center" style="font-size: 0.875rem;">
+                            <i class="bi bi-briefcase-fill icon-small me-2"></i>Esferas de Actuación
+                        </h4>
+                        <div class="row row-cols-1 row-cols-sm-2 g-2">
+                            ${career.spheres.map(sphere => `<div class="col"><div class="bg-gray-50 px-3 py-2 rounded-lg text-gray-700" style="font-size: 0.75rem;"><i class="bi bi-building me-2 text-primary"></i>${sphere}</div></div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            if (career.provinces) {
+                html += `
+                    <div class="mb-4 sm:mb-6">
+                        <h4 class="fw-bold uclv-blue mb-2 sm:mb-3 d-flex align-items-center" style="font-size: 0.875rem;">
+                            <i class="bi bi-geo-alt-fill icon-small me-2"></i>Provincias
+                        </h4>
+                        <p class="text-gray-700 mb-0" style="font-size: 0.75rem;">${career.provinces.join(', ')}</p>
+                    </div>
+                `;
+            }
+            
+            content.innerHTML = html;
+            document.getElementById('careerModal').classList.remove('d-none');
+            document.getElementById('careerModal').classList.add('d-flex');
+        }
+
+        // Close Modal
+        function closeModal() {
+            document.getElementById('careerModal').classList.add('d-none');
+            document.getElementById('careerModal').classList.remove('d-flex');
+        }
+
+        // Toggle Accordion
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById(id + '-icon');
+            content.classList.toggle('active');
+            icon.classList.toggle('bi-chevron-down');
+            icon.classList.toggle('bi-chevron-up');
+        }
+
+        // Handle Form Submit
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('¡Gracias por tu consulta! Nos pondremos en contacto contigo pronto.');
+            event.target.reset();
+        }
+
+        // Close modal on outside click
+        document.getElementById('careerModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Handle escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
